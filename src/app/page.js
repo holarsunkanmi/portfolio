@@ -25,11 +25,34 @@ function BrowserFrame({ src, alt, className = '', priority = false }) {
 
 function ProjectCard({ project, large }) {
   const { name, kind, image, summary, tags, live, code } = project
+  const shot = (
+    <Image
+      src={image}
+      alt=""
+      width={960}
+      height={600}
+      sizes={large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 100vw'}
+      className="block h-auto w-full"
+    />
+  )
   return (
-    <article className="group flex flex-col">
-      <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white transition-transform duration-300 group-hover:-translate-y-1 dark:border-white/10 dark:bg-slate-900">
-        <Image src={image} alt="" width={960} height={600} sizes={large ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 100vw'} className="block h-auto w-full" />
-      </div>
+    <article className="group flex h-full flex-col">
+      {live ? (
+        // The screenshot opens the live site too. It's hidden from screen readers and skipped by Tab
+        // because the "View live site" button below does the same job.
+        <a
+          href={live}
+          target="_blank"
+          rel="noreferrer"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="block overflow-hidden rounded-2xl border border-ink/10 bg-white transition-transform duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-slate-900"
+        >
+          {shot}
+        </a>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white dark:border-white/10 dark:bg-slate-900">{shot}</div>
+      )}
       <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-accent dark:text-accent-bright">{kind}</p>
       <h3 className={`mt-1 font-bold text-ink dark:text-white ${large ? 'text-2xl' : 'text-xl'}`}>{name}</h3>
       <p className="mt-2 text-ink/75 dark:text-white/75">{summary}</p>
@@ -40,17 +63,25 @@ function ProjectCard({ project, large }) {
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-        {live ? (
-          <a href={live} className="inline-flex items-center gap-1 text-accent underline underline-offset-4 hover:no-underline dark:text-accent-bright">
-            Live demo<span className="sr-only"> of {name}</span>
+      <div className="mt-auto flex flex-wrap gap-3 pt-5 text-sm font-semibold">
+        {live && (
+          <a
+            href={live}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 text-white hover:bg-ink/85 dark:bg-white dark:text-ink dark:hover:bg-white/90"
+          >
+            View live site<span className="sr-only"> of {name} (opens in a new tab)</span>
             <ExternalIcon />
           </a>
-        ) : (
-          <span className="text-ink/60 dark:text-white/60">Live demo coming soon</span>
         )}
-        <a href={code} className="inline-flex items-center gap-1 text-ink underline underline-offset-4 hover:no-underline dark:text-white">
-          Source code<span className="sr-only"> for {name}</span>
+        <a
+          href={code}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-ink/80 px-4 py-2 text-ink hover:bg-ink hover:text-white dark:border-white/80 dark:text-white dark:hover:bg-white dark:hover:text-ink"
+        >
+          View code<span className="sr-only"> for {name} on GitHub (opens in a new tab)</span>
           <ExternalIcon />
         </a>
       </div>
@@ -125,7 +156,7 @@ export default function Home() {
             </p>
             <ul className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
               {featured.map((p) => (
-                <li key={p.slug}>
+                <li key={p.slug} className="flex">
                   <ProjectCard project={p} large />
                 </li>
               ))}
@@ -133,7 +164,7 @@ export default function Home() {
             <h3 className="mt-20 text-2xl font-bold">More projects</h3>
             <ul className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
               {more.map((p) => (
-                <li key={p.slug}>
+                <li key={p.slug} className="flex">
                   <ProjectCard project={p} />
                 </li>
               ))}
