@@ -1,5 +1,4 @@
 // Everything on the site comes from this file. Update it to change the content.
-// When each app is deployed, paste its Vercel URL into `live` below.
 
 export const PROFILE = {
   name: 'Mubarak Asude',
@@ -9,6 +8,7 @@ export const PROFILE = {
   email: 'mubarakasude@gmail.com',
   github: 'https://github.com/holarsunkanmi',
   linkedin: 'https://www.linkedin.com/in/mubarak-asude-4738ab25a',
+  website: 'https://mubarakasude.vercel.app',
   cv: '/Mubarak-Asude-CV.pdf',
   intro:
     'I build fast, accessible web applications with React and Next.js: from Figma designs to responsive, mobile-first interfaces that work for everyone, including keyboard and screen-reader users.',
@@ -33,7 +33,7 @@ export const PROJECTS = [
     image: '/projects/store.webp',
     summary: 'A full shopping flow: filterable catalogue, product pages, a Redux cart and a checkout with GOV.UK-style validation.',
     tags: ['Next.js', 'Redux Toolkit', 'next/image', 'Forms'],
-    live: '',
+    live: 'https://lumenmarket-mubarak.vercel.app',
     code: repo('ecommerce-store'),
     featured: true,
   },
@@ -44,7 +44,7 @@ export const PROJECTS = [
     image: '/projects/kanban.webp',
     summary: 'Drag-and-drop task board that also works with the keyboard alone, with screen-reader announcements for every move.',
     tags: ['Next.js', 'Redux Toolkit', 'dnd-kit', 'Keyboard a11y'],
-    live: '',
+    live: 'https://taskflow-kanban-mubarak.vercel.app',
     code: repo('kanban-board'),
     featured: true,
   },
@@ -55,7 +55,7 @@ export const PROJECTS = [
     image: '/projects/weather.webp',
     summary: 'Live forecasts from Open-Meteo with an accessible city combobox, a hand-built SVG chart and a table view.',
     tags: ['Next.js', 'REST API', 'SVG charts', 'Combobox'],
-    live: '',
+    live: 'https://skycast-mubarak.vercel.app',
     code: repo('weather-dashboard'),
     featured: true,
   },
@@ -66,7 +66,7 @@ export const PROJECTS = [
     image: '/projects/wizard.webp',
     summary: 'Four-step job application with per-step validation, an error summary, autosaved drafts and a review page.',
     tags: ['Next.js', 'Form UX', 'Validation', 'WCAG 2.2'],
-    live: '',
+    live: 'https://apply-wizard-mubarak.vercel.app',
     code: repo('job-application-wizard'),
     featured: true,
   },
@@ -77,7 +77,7 @@ export const PROJECTS = [
     image: '/projects/expense.webp',
     summary: 'Track income and spending with budgets for each category, charts, sortable tables, undo and CSV export.',
     tags: ['Next.js', 'Data viz', 'Tables'],
-    live: '',
+    live: 'https://ledgerly-mubarak.vercel.app',
     code: repo('expense-tracker'),
   },
   {
@@ -87,7 +87,7 @@ export const PROJECTS = [
     image: '/projects/shows.webp',
     summary: 'Search and browse TV shows from the TVMaze API, filter by genre and save a watchlist with Redux.',
     tags: ['Next.js', 'Redux Toolkit', 'REST API'],
-    live: '',
+    live: 'https://showscout-mubarak.vercel.app',
     code: repo('movie-discovery'),
   },
   {
@@ -97,7 +97,7 @@ export const PROJECTS = [
     image: '/projects/chat.webp',
     summary: 'Messaging interface with unread counts, typing indicators, simulated replies and smart scroll handling.',
     tags: ['Next.js', 'Redux Toolkit', 'Thunks'],
-    live: '',
+    live: 'https://relay-chat-mubarak.vercel.app',
     code: repo('chat-app-ui'),
   },
   {
@@ -107,7 +107,7 @@ export const PROJECTS = [
     image: '/projects/quiz.webp',
     summary: 'Timed frontend quizzes with explanations, flip-card study mode and saved score history.',
     tags: ['Next.js', 'Timers', 'Animation'],
-    live: '',
+    live: 'https://recall-quiz-mubarak.vercel.app',
     code: repo('quiz-flashcards'),
   },
 ]
